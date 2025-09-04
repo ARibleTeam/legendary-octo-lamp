@@ -1,0 +1,21 @@
+services:
+  ai-enricher:
+    image: ...
+    container_name: ai-enricher
+    hostname: ai-enricher
+    restart: always
+    environment:
+      GLPI_API_TOKEN: ""
+      GLPI_USER_NAME: ""
+      GLPI_BASE_URL: ""
+      AI_API_TOKEN: ""
+      FREQUENCY: "час"
+    ports:
+      - "8000:8000"
+    networks:
+     - localnetworks
+
+networks:
+  localnetworks:
+
+

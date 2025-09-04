@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конфигурация</title>
+  <link href="/static/style.css" rel="stylesheet">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.freq').forEach(button => {
+                button.addEventListener('click', () => {
+                    // Удаляем класс selected у всех кнопок
+                    document.querySelectorAll('.freq').forEach(btn => {
+                        btn.classList.remove('selected');
+                    });
+                    
+                    // Добавляем selected к текущей кнопке
+                    button.classList.add('selected');
+                    
+                    // Вставляем текст в input
+                    document.querySelector('#frequency_input').value = button.textContent.trim();
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Конфигурация</h1>
+    <form action="/submit" method="post">
+        
+        <label>Токен GLPI</label>
+        <input type="text" name="glpi_api_token" value="{{GLPI_API_TOKEN}}" required />
+
+        <label>Юзер нейм GLPI</label>
+        <input type="text" name="glpi_user_name" value="{{GLPI_USER_NAME}}" required />
+
+        <label>Базовый URL GLPI</label>
+        <input type="text" name="glpi_base_url" value="{{GLPI_BASE_URL}}" required />
+
+        <label>Токен ИИ</label>
+        <input type="text" name="ai_api_token" value="{{AI_API_TOKEN}}" required />
+
+        <label>Запускать один раз в :</label>
+        <input type="hidden" name="frequency" id="frequency_input" value="{{FREQUENCY}}">
+        <div class="frequency-options">
+            <button type="button" class="freq {% if FREQUENCY == 'час' %}selected{% endif %}">час</button>
+            <button type="button" class="freq {% if FREQUENCY == 'день' %}selected{% endif %}">день</button>
+            <button type="button" class="freq {% if FREQUENCY == 'неделю' %}selected{% endif %}">неделю</button>
+            <button type="button" class="freq {% if FREQUENCY == 'месяц' %}selected{% endif %}">месяц</button>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="save-button">Сохранить</button>
+          <a href="/status" class="status-button">Статус задач</a>
+        </div>
+    </form>
+  </div>
+</body>
+</html>
